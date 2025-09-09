@@ -1,0 +1,84 @@
+﻿<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="VehicleCollector.MainPage">
+
+    <ContentPage.Resources>
+        <Style TargetType="Label" x:Key="CardLabel">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="TextColor" Value="#333"/>
+        </Style>
+        <Style TargetType="Frame" x:Key="CarCard">
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Margin" Value="0,10"/>
+            <Setter Property="HasShadow" Value="True"/>
+            <Setter Property="BackgroundColor" Value="#f9f9fb"/>
+            <Setter Property="BorderColor" Value="#d1d5db"/>
+        </Style>
+        <LinearGradientBrush x:Key="HeaderGradient" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#007AFF" Offset="0.0" />
+            <GradientStop Color="#00C6FB" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Resources>
+
+    <VerticalStackLayout Spacing="0" BackgroundColor="#f5f7fa">
+        <!-- Modern gradient header -->
+        <Grid HeightRequest="110">
+            <BoxView Background="{StaticResource HeaderGradient}" />
+            <Label Text="🚗 VehicleCollector"
+                   FontAttributes="Bold"
+                   FontSize="28"
+                   Padding="24,44,24,18"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   />
+        </Grid>
+
+        <Label Text="Dette er en MAUI App. Vi henter fra et API oppe i skyen. Have fun!"
+               FontSize="17"
+               TextColor="#2e2e2e"
+               Margin="24,0,24,12"
+               HorizontalOptions="Center"
+               />
+
+        <Button Text="Hent biler"
+                Clicked="OnFetchCarsClicked"
+                BackgroundColor="#007AFF"
+                TextColor="White"
+                CornerRadius="16"
+                Padding="16,10"
+                Margin="24,0,24,18"
+                FontSize="18"
+                />
+
+        <!-- Scrollable CollectionView with fixed height -->
+        <CollectionView ItemsSource="{Binding Cars}" Margin="12,0"
+                        HeightRequest="400"
+                        VerticalOptions="Start">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="14"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Style="{StaticResource CarCard}">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding CarName}" FontSize="20" FontAttributes="Bold" TextColor="#007AFF"/>
+                            <HorizontalStackLayout Spacing="18" Margin="0,6,0,0">
+                                <Label Text="📅" FontSize="16"/>
+                                <Label Text="{Binding CarYear, StringFormat='År: {0}'}" Style="{StaticResource CardLabel}"/>
+                                <Label Text="{Binding CarPrice, StringFormat='Pris: {0} kr.'}" Style="{StaticResource CardLabel}"/>
+                            </HorizontalStackLayout>
+                            <Label Text="{Binding Type, StringFormat='Type: {0}'}"
+                                   Style="{StaticResource CardLabel}" TextColor="#888" Margin="0,4,0,0"/>
+                            <Label Text="{Binding CarModelName, StringFormat='Model: {0}'}"
+                                   Style="{StaticResource CardLabel}" TextColor="#555"
+                                   IsVisible="{Binding Type, Converter={StaticResource CarModelVisibilityConverter}}"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
